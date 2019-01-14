@@ -7,3 +7,29 @@ In C, pointers are defined much like any other variable...you need to specify a 
 #+BEGIN_EXAMPLE
 int *myPtr;
 #+END_EXAMPLE
+This defines the variable "myPtr", which is a pointer to an integer.
+
+There are several operations you can do with a pointer.  The ampersand character (&) gives the address of a variable...you can use that to set a pointer.  For example, we can define an integer and an integer-pointer like so:
+#+BEGIN_EXAMPLE
+int myInt;
+int *intPtr;
+#+END_EXAMPLE
+...and then set intPtr to "point" at myInt as follows:
+#+BEGIN_EXAMPLE
+intPtr = &myInt;
+#+END_EXAMPLE
+
+Once defined, the asterix character dereferences a pointer.  Yes, this is confusing...the asterix is used in both definition *AND* usage...and means two different things.  Here's a couple de-reference examples:
+#+BEGIN_EXAMPLE
+  myInt = 4;
+  intPtr = &myInt;
+  secondInt = *intPtr;
+  *intPtr = 7;
+#+END_EXAMPLE
+The first statement is straight-forward:  set myInt to 4.
+The second statement sets intPtr with myInt's address...intPtr is now *pointing* at myInt.
+The third statement sets a different int (secondInt) to what intPtr is pointing at (because of the asterix).  After this statement, secondInt will be set to 4.
+The last statement takes what intPtr was pointing at (which is myInt) and sets it to 7.
+
+This is a little easier to follow along with if we can actually look at memory...check out the attached sketch (which will be doing prints)
+
