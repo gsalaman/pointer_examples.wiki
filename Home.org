@@ -1,0 +1,9 @@
+Stealing from Wikipedia:
+#+BEGIN_QUOTE
+In computer science, a pointer is a programming language object that stores the memory address of another value located in computer memory. A pointer references a location in memory, and obtaining the value stored at that location is known as dereferencing the pointer. As an analogy, a page number in a book's index could be considered a pointer to the corresponding page; dereferencing such a pointer would be done by flipping to the page with the given page number and reading the text found on that page. 
+#+END_QUOTE
+
+In C, pointers are defined much like any other variable...you need to specify a type and a user-defined name.  To indicate that this is a pointer, you add an asterix (*) in between the type and name.  Here is a simple example:
+#+BEGIN_EXAMPLE
+int *myPtr;
+#+END_EXAMPLE
