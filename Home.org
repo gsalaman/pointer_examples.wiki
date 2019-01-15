@@ -34,3 +34,68 @@ Once defined, the asterix character dereferences a pointer.  Yes, this is confus
 
 This is a little easier to follow along with if we can actually look at memory...check out the attached sketch [[https://github.com/gsalaman/pointer_examples/tree/simple_addresses][here]] (which will be doing prints)
 
+One interesting note here...the compiler decides where to place variables in memory.  The only way to guarantee sequential memory addresses is to define an array...which leads to:
+* Arrays and pointers
+An array is really a pointer.  Consider the following definition:
+#+BEGIN_EXAMPLE
+int myArray[5]={10,11,12,13,14};
+#+END_EXAMPLE
+Here, the compiler will allocate 5 integers in sequence.  Each is 2 bytes long (because of our Atmega/Arduino architecture), meaning the full array is 10 bytes.  The tag "myArray" is actually an address to the first element.
+
+In review, you can then use bracket notation to dereference a given element of the array.  In the example above, myArray[0] will evaluate to 10 (the first element of the array).
+
+We can get the same thing by using pointers.  Check out the following code snippet:
+#+BEGIN_EXAMPLE
+  int *intPtr;
+  int myInt;
+
+  intPtr = myArray;
+  myInt = *intPtr;
+#+END_EXAMPLE
+We start by setting intPtr to myArray.  Note that we do *not* use the ampersand operator as myArray is already an address to the first element of the array.  We can then get the first element simply by using the asterix to dereference the pointer, giving the first element.
+
+One interesting note:  myArray knows it's an array of 5 integers/10 bytes, because that's how it's defined.  intPtr is really just an address...it doesn't know the size of the thing it's pointing to.  So, if we run this:
+#+BEGIN_EXAMPLE
+  Serial.print("myArray size: ");
+  Serial.println(sizeof(myArray));
+  Serial.print("intPtr size: ");
+  Serial.println(sizeof(intPtr));
+#+END_EXAMPLE
+...we get the following output:
+#+BEGIN_EXAMPLE
+myArray size: 10
+intPtr size: 2
+#+END_EXAMPLE
+A useful bit of code is something that calculates the size of an array.  You can do that by dividing sizeof(yourArray) by sizeof (yourArray[0]).  I like doing this as a macro:
+#+BEGIN_EXAMPLE
+#define ARR_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+#+END_EXAMPLE
+To walk through array elements, pointers can be incremented and decremented.  Since we defined the type of the thing the pointer is pointing at when we defined the pointer, the compiler knows how many bytes away the next thing is.  This means if I have an integer pointer, and I increment it, it actually moves forward TWO bytes (the size of an integer) rather than one.
+
+So now, let's walk through the array, using pointers.  Check out the following snippet:
+#+BEGIN_EXAMPLE
+  for (i=0; i<ARR_SIZE(myArray); i++)
+  {
+    Serial.print("intPtr = ");
+    Serial.print((unsigned long) intPtr, HEX);
+    Serial.print(" *intPtr = ");
+    Serial.println(*intPtr);
+
+    intPtr++;
+  }
+#+END_EXAMPLE
+You can argue which format is easier, array notation or pointer notation...and at this point, most people go with array notation.  However, let's say your list is null-terminated (like with a string).  Let's do a simple excercise that counts the length of the string:
+#+BEGIN_EXAMPLE
+int stringLength(char *str)
+{
+  int count=0;
+
+  while (*str)
+  {
+    count++;
+    str++;
+  }
+
+  return count;
+}
+#+END_EXAMPLE
