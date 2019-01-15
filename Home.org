@@ -31,5 +31,5 @@ Once defined, the asterix character dereferences a pointer.  Yes, this is confus
 - The third statement sets a different int (secondInt) to what intPtr is pointing at (because of the asterix).  After this statement, secondInt will be set to 4.
 - The last statement takes what intPtr was pointing at (which is myInt) and sets it to 7.
 
-This is a little easier to follow along with if we can actually look at memory...check out the attached sketch (which will be doing prints)
+This is a little easier to follow along with if we can actually look at memory...check out the attached sketch [[https://github.com/gsalaman/pointer_examples/tree/simple_addresses][here]] (which will be doing prints)
 
